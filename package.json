@@ -2,7 +2,19 @@
   "name": "@dx-workspace/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "pnpm nx serve dx-app",
+    "build": "pnpm nx build dx-app",
+    "test": "pnpm nx test dx-app",
+    "lint": "pnpm nx lint dx-app",
+    "e2e": "pnpm nx e2e dx-app-e2e",
+    "graph": "pnpm nx graph",
+    "affected:build": "pnpm nx affected:build",
+    "affected:test": "pnpm nx affected:test",
+    "affected:lint": "pnpm nx affected:lint",
+    "format": "pnpm nx format:write",
+    "format:check": "pnpm nx format:check"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~19.2.0",
@@ -11,7 +23,9 @@
     "@angular/forms": "~19.2.0",
     "@angular/platform-browser": "~19.2.0",
     "@angular/platform-browser-dynamic": "~19.2.0",
+    "@angular/platform-server": "^21.2.4",
     "@angular/router": "~19.2.0",
+    "@ngrx/signals": "^21.0.1",
     "rxjs": "~7.8.0",
     "zone.js": "~0.15.0"
   },

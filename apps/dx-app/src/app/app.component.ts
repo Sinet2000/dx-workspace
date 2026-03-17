@@ -1,13 +1,18 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcomeComponent } from './nx-welcome.component';
+import { CommonModule, DatePipe } from '@angular/common';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [NxWelcomeComponent, RouterModule],
   selector: 'app-root',
-  templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  templateUrl: './app.component.html',
+  imports: [CommonModule, RouterOutlet, DatePipe],
 })
-export class AppComponent {
-  title = 'dx-app';
+export class AppComponent implements OnInit, AfterViewInit {
+  ngOnInit(): void {
+    throw new Error('Method not implemented.');
+  }
+  ngAfterViewInit(): void {
+    throw new Error('Method not implemented.');
+  }
 }
