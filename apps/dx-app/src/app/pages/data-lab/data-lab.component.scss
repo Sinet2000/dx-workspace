@@ -1,0 +1,75 @@
+.data-card {
+  width: min(860px, 100%);
+  background: #ffffff;
+  border: 1px solid #dbe3f3;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  color: #0f172a;
+}
+
+p {
+  margin: 0;
+  color: #475569;
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+button {
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+
+.loading {
+  margin-top: 0.9rem;
+}
+
+.error {
+  margin-top: 0.9rem;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.panel {
+  margin-top: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+h3 {
+  margin: 0 0 0.7rem;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.88rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+span {
+  margin-left: 0.45rem;
+  color: #64748b;
+}

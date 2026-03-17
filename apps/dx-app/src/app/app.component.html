@@ -1,12 +1,26 @@
-<main class="home">
-  <section class="home__card">
-    <p class="home__eyebrow">Welcome</p>
-    <h1>Hello to my app</h1>
-    <p>
-      This is the home page. Next step: add a navbar with links for your routes.
-    </p>
-    <p class="home__date">Today: {{ today | date: 'fullDate' }}</p>
-  </section>
-</main>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <strong>{{ title }}</strong>
+      <span>Angular Learning</span>
+    </div>
 
-<router-outlet />
+    <nav class="nav">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <small>{{ today | date: 'fullDate' }}</small>
+  </footer>
+</div>

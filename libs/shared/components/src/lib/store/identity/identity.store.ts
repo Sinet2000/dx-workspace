@@ -3,7 +3,7 @@ import { signalStore, withState } from '@ngrx/signals';
 const INITIAL_STATE = {
   user: null,
   token: null,
-  isLoaded: false,
+  isLoaded: true,
 };
 
 export const IdentityStore = signalStore(
