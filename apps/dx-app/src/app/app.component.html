@@ -1,0 +1,12 @@
+<main class="home">
+  <section class="home__card">
+    <p class="home__eyebrow">Welcome</p>
+    <h1>Hello to my app</h1>
+    <p>
+      This is the home page. Next step: add a navbar with links for your routes.
+    </p>
+    <p class="home__date">Today: {{ today | date: 'fullDate' }}</p>
+  </section>
+</main>
+
+<router-outlet />
