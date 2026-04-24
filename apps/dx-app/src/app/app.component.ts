@@ -1,25 +1,27 @@
-import { CommonModule, DatePipe } from '@angular/common';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { NAV_ITEMS } from '../models/app.constants';
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { MenubarModule } from 'primeng/menubar';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  styleUrl: './app.component.scss',
+  imports: [CommonModule, RouterModule, MenubarModule, ButtonModule],
   templateUrl: './app.component.html',
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, DatePipe],
+  styleUrl: './app.component.css',
 })
-export class AppComponent implements OnInit, AfterViewInit {
-  title = 'DX Workspace';
-  today = new Date();
-  navItems = NAV_ITEMS;
-
-  ngOnInit(): void {
-    console.log('AppComponent initialized');
-  }
-
-  ngAfterViewInit(): void {
-    console.log('AppComponent view initialized');
-  }
+export class AppComponent {
+  readonly navigationItems = [
+    {
+      label: 'Home',
+      icon: 'pi pi-home',
+      routerLink: '/home',
+    },
+    {
+      label: 'User Management',
+      icon: 'pi pi-users',
+      routerLink: '/users',
+    },
+  ];
 }

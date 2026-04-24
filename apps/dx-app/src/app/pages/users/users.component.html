@@ -1,0 +1,59 @@
+<section class="users-page">
+  <p-card styleClass="users-card">
+    <ng-template pTemplate="header">
+      <div class="users-header">
+        <div>
+          <h1>User Management</h1>
+          <p>Manage users from the API with an RxJS-driven state flow.</p>
+        </div>
+        <p-tag [value]="(usersCount$ | async) + ' users'" severity="info" />
+      </div>
+    </ng-template>
+
+    <div class="users-actions">
+      <p-button
+        label="Load Users"
+        icon="pi pi-users"
+        [loading]="(usersVm$ | async)?.loading"
+        (onClick)="loadUsers()"
+      />
+    </div>
+
+    <ng-container *ngIf="usersVm$ | async as vm">
+      <p-message
+        *ngIf="vm.errorMessage"
+        severity="error"
+        [text]="vm.errorMessage"
+        styleClass="api-error"
+      />
+
+      <p-table
+        *ngIf="vm.users.length"
+        [value]="vm.users"
+        [tableStyle]="{ 'min-width': '54rem' }"
+        styleClass="p-datatable-striped"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 100px">ID</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user>
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <p-message
+        *ngIf="!vm.loading && !vm.errorMessage && !vm.users.length"
+        severity="secondary"
+        text="No users loaded yet. Click Load Users."
+      />
+    </ng-container>
+  </p-card>
+</section>

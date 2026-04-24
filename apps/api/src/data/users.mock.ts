@@ -1,88 +1,19 @@
-import { User } from '../models';
+import { PagedResponse, User } from '../models';
+import { mockDataService } from './mock-data.service';
 
-export const USERS: User[] = [
-  {
-    id: 'u_1',
-    firstName: 'Anna',
-    lastName: 'Stone',
-    email: 'anna.stone@example.dev',
-    role: 'admin',
-    isActive: true,
-    createdAt: '2026-01-08T08:00:00.000Z',
-    updatedAt: '2026-03-10T10:22:00.000Z',
-    profile: {
-      avatarUrl: 'https://i.pravatar.cc/120?img=1',
-      bio: 'Frontend architect',
-      jobTitle: 'Lead Engineer',
-    },
-    address: {
-      city: 'Riga',
-      street: 'Brivibas iela 15',
-      zipCode: 'LV-1010',
-      country: 'Latvia',
-      geo: { lat: 56.9496, lng: 24.1052 },
-    },
-    preferences: {
-      language: 'en',
-      timezone: 'Europe/Riga',
-      notificationsEnabled: true,
-      tags: ['angular', 'architecture'],
-    },
-  },
-  {
-    id: 'u_2',
-    firstName: 'Mark',
-    lastName: 'Vale',
-    email: 'mark.vale@example.dev',
-    role: 'editor',
-    isActive: true,
-    createdAt: '2026-01-10T09:30:00.000Z',
-    updatedAt: '2026-03-09T14:00:00.000Z',
-    profile: {
-      avatarUrl: 'https://i.pravatar.cc/120?img=5',
-      bio: 'API integration specialist',
-      jobTitle: 'Software Engineer',
-    },
-    address: {
-      city: 'Tallinn',
-      street: 'Tartu mnt 3',
-      zipCode: '10145',
-      country: 'Estonia',
-      geo: { lat: 59.437, lng: 24.7536 },
-    },
-    preferences: {
-      language: 'en',
-      timezone: 'Europe/Tallinn',
-      notificationsEnabled: false,
-      tags: ['http', 'rxjs'],
-    },
-  },
-  {
-    id: 'u_3',
-    firstName: 'Lina',
-    lastName: 'Hart',
-    email: 'lina.hart@example.dev',
-    role: 'viewer',
-    isActive: false,
-    createdAt: '2026-02-01T11:00:00.000Z',
-    updatedAt: '2026-02-21T16:11:00.000Z',
-    profile: {
-      avatarUrl: 'https://i.pravatar.cc/120?img=9',
-      bio: 'QA analyst',
-      jobTitle: 'QA Engineer',
-    },
-    address: {
-      city: 'Vilnius',
-      street: 'Gedimino pr. 2',
-      zipCode: '01103',
-      country: 'Lithuania',
-      geo: { lat: 54.6872, lng: 25.2797 },
-    },
-    preferences: {
-      language: 'lt',
-      timezone: 'Europe/Vilnius',
-      notificationsEnabled: true,
-      tags: ['testing', 'automation'],
-    },
-  },
-];
+export function getMockUser(seed?: number): User {
+  return mockDataService.user(seed);
+}
+
+export function getMockUsers(count = 20, seed?: number): User[] {
+  return mockDataService.users({ count, seed });
+}
+
+export function getMockUsersPage(
+  page = 1,
+  limit = 10,
+  total = 50,
+  seed?: number
+): PagedResponse<User> {
+  return mockDataService.usersPage({ page, limit, total, seed });
+}

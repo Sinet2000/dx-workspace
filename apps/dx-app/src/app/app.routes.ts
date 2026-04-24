@@ -1,36 +1,26 @@
 import { Route } from '@angular/router';
-import { authResolver } from './routing/auth.resolver';
-import { ROUTE_PATHS, ROUTE_TITLES } from '../models/app.constants';
+
 import { HomeComponent } from './pages/home/home.component';
-import { TodoComponent } from './pages/todo/todo.component';
-import { DataLabComponent } from './pages/data-lab/data-lab.component';
+import { UsersComponent } from './pages/users/users.component';
 
 export const appRoutes: Route[] = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: ROUTE_PATHS.HOME,
+    redirectTo: 'home',
   },
   {
-    path: ROUTE_PATHS.HOME,
+    path: 'home',
     component: HomeComponent,
-    resolve: { auth: authResolver },
-    data: { title: ROUTE_TITLES.HOME },
+    title: 'Home',
   },
   {
-    path: ROUTE_PATHS.TODO,
-    component: TodoComponent,
-    resolve: { auth: authResolver },
-    data: { title: ROUTE_TITLES.TODO },
-  },
-  {
-    path: ROUTE_PATHS.DATA_LAB,
-    component: DataLabComponent,
-    resolve: { auth: authResolver },
-    data: { title: ROUTE_TITLES.DATA_LAB },
+    path: 'users',
+    component: UsersComponent,
+    title: 'User Management',
   },
   {
     path: '**',
-    redirectTo: ROUTE_PATHS.HOME,
+    redirectTo: 'home',
   },
 ];

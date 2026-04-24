@@ -15,14 +15,14 @@
         "browser": "apps/dx-app/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "apps/dx-app/tsconfig.app.json",
-        "inlineStyleLanguage": "scss",
+        "inlineStyleLanguage": "css",
         "assets": [
           {
             "glob": "**/*",
             "input": "apps/dx-app/public"
           }
         ],
-        "styles": ["apps/dx-app/src/styles.scss"],
+        "styles": ["apps/dx-app/src/styles.css"],
         "scripts": []
       },
       "configurations": {

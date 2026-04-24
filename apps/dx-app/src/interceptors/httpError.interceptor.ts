@@ -1,13 +1,9 @@
-import {
-  HttpErrorResponse,
-  HttpEvent,
-  HttpInterceptorFn,
-} from '@angular/common/http';
+import { HttpEvent, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, throwError, from, of, mergeMap } from 'rxjs';
+import { catchError, throwError, of, mergeMap } from 'rxjs';
 
-import { IdentityStore, Error4001, Error4002 } from '@shared/components';
+import { Error4001, Error4002 } from '@shared/components';
 
 const URL_PATTERNS = {
   PASSWORD_CHANGE: ['/Password/Auth/ChangePassword', '/ChangePassword'],
@@ -56,7 +52,6 @@ type ErrorContext = {
   errorResponse: any;
   request: any;
   router: Router;
-  identity: InstanceType<typeof IdentityStore>;
 };
 
 export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
@@ -64,7 +59,6 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  const identity = inject(IdentityStore);
   const router = inject(Router);
 
   return next(req).pipe(
@@ -73,7 +67,6 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
         errorResponse,
         request: req,
         router,
-        identity,
       };
 
       return processErrorWithHandlers(context).pipe(
